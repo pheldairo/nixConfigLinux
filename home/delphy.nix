@@ -90,6 +90,7 @@
     unrar
     wl-mirror
     mangohud
+    runelite
     vulkan-tools
     inputs.artcraft.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
