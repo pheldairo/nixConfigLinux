@@ -32,6 +32,11 @@
       };
     };
   };
+  
+  programs.git = {
+    enable = true;
+    settings.push.autoSetupRemote = true;
+  };
 
   # Declarative Flatpaks (Flathub remote is added by default)
   services.flatpak = {
@@ -44,6 +49,10 @@
   programs.zen-browser = {
     enable = true;
     setAsDefaultBrowser = true;
+  };
+  programs.ssh = {
+    enable = true;
+    includes = [ "config.local" ];
   };
   # Shell
   programs.zsh = {
@@ -65,9 +74,8 @@
       [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
     '';
   };
-
   home.packages = with pkgs; [
-    discord
+    vencord
     spotify
     obs-studio
     prismlauncher
@@ -86,12 +94,14 @@
     thunderbird
     snes9x
     nicotine-plus
-    antigravity-ide
+    antigravity-cli
     unrar
     wl-mirror
     mangohud
     runelite
     vulkan-tools
+    eden
+    cemu
     inputs.artcraft.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
   home.stateVersion = "26.05";
