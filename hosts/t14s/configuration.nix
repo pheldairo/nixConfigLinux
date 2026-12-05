@@ -4,13 +4,16 @@
   imports = [
     ./hardware-configuration.nix
   ];
-  # Garbage Collection
+  # Garbage Collection & Store Optimisation
   nix.gc = {
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 7d";
   };
-  nix.settings.auto-optimise-store = true;
+  nix.optimise = {
+    automatic = true;
+    dates = [ "weekly" ];
+  };
   # Boot
   boot.loader = {
     efi.canTouchEfiVariables = true;
@@ -19,7 +22,7 @@
       enable = true;
       secureBoot.enable = true;
       extraEntries = ''
-            /Windows
+        /Windows
         protocol: efi
         path: boot():/EFI/Microsoft/Boot/bootmgfw.efi
       '';
@@ -33,6 +36,9 @@
   boot.kernelModules = [ "evdi" ];
   boot.extraModprobeConfig = "options evdi initial_device_count=1";
 
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+  boot.binfmt.preferStaticEmulators = true;
+  
   time.hardwareClockInLocalTime = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
   nixpkgs.config.allowUnfree = true;
@@ -53,7 +59,14 @@
   time.timeZone = "Asia/Almaty";
 
   i18n.defaultLocale = "en_US.UTF-8";
+  
+  services.tailscale.enable = true;
+  networking.firewall.allowedUDPPorts = [ config.services.tailscale.port ];
 
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
   # Nix
   nix.settings.experimental-features = [
     "nix-command"
@@ -70,9 +83,9 @@
     extraGroups = [
       "wheel"
       "networkmanager"
-      "docker"
       "video"
       "audio"
+      "libvirtd"
     ];
     shell = pkgs.zsh;
   };
@@ -82,6 +95,10 @@
   hardware.cpu.intel.updateMicrocode = true;
 
   services.fprintd.enable = true;
+
+  powerManagement.resumeCommands = ''
+    ${pkgs.systemd}/bin/systemctl try-restart fprintd.service
+  '';
 
   services.power-profiles-daemon.enable = true;
 
@@ -107,9 +124,15 @@
 
   services.flatpak.enable = true;
 
-  # Docker
+  # Docker (rootless)
 
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = false;
+    rootless = {
+      enable = true;
+      setSocketVariable = true;
+    };
+  };
 
   # Steam
 
@@ -227,4 +250,9 @@
 
   # State Version
   system.stateVersion = "26.05";
+  virtualisation.libvirtd = {
+    enable = true;
+    qemu.runAsRoot = false;
+  };
+  
 }

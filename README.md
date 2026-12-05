@@ -19,8 +19,8 @@ dev/                           per-language dev shells
 - **Desktop:** GNOME on GDM, plus niri with DankMaterialShell; XWayland via xwayland-satellite.
 - **Hardware:** PipeWire, Bluetooth, fingerprint reader (fprintd), thermald, power-profiles-daemon, fwupd, fstrim.
 - **Gaming:** Steam with gamescope, gamemode, MangoHud, lsfg-vk, Wine.
-- **Other:** Docker, Waydroid, Flatpak (apps declared in home via nix-flatpak), KDE Connect, ProtonVPN/WireGuard. Firewall on, SSH off.
-- **Nix:** flakes enabled, weekly GC (older than 7 days), store auto-optimise.
+- **Other:** Docker (rootless), Waydroid, Flatpak (apps declared in home via nix-flatpak), KDE Connect, ProtonVPN/WireGuard. Firewall on, SSH off.
+- **Nix:** flakes enabled, weekly GC (older than 7 days), weekly scheduled store optimise.
 
 ## Home (delphy)
 
